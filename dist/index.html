@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личный список задач с фильтрами и сохранением в браузере.">
+  <meta name="theme-color" content="#f1f7f4">
+  <title>Список задач</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="intro">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <h1>Список задач</h1>
+        <p>Записывайте дела и отмечайте выполненное.</p>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <section class="task-panel" aria-label="Задачи">
+        <form id="task-form" class="composer" novalidate>
+          <label for="task-title">Новая задача</label>
+          <div class="composer-controls">
+            <input id="task-title" name="title" type="text" maxlength="160" placeholder="Например, отправить отчёт" aria-describedby="title-error" required>
+            <button type="submit" class="add-button"><span class="plus" aria-hidden="true"></span>Добавить</button>
+          </div>
+          <p id="title-error" class="field-error" role="alert" hidden></p>
+        </form>
+
+        <div class="list-tools">
+          <div class="filters" role="group" aria-label="Фильтр задач">
+            <button type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" data-filter="active" aria-pressed="false">Активные</button>
+            <button type="button" data-filter="done" aria-pressed="false">Готово</button>
+          </div>
+          <span id="visible-count" class="visible-count" aria-hidden="true"></span>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-label="Задачи по выбранному фильтру"></ul>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p id="empty-title">Задач пока нет</p>
+          <p id="empty-hint">Добавьте первую задачу выше.</p>
+        </div>
+        <p id="activity" class="sr-only" role="status"></p>
+        <p id="storage-warning" class="storage-warning" role="status" hidden></p>
+      </section>
+
+      <aside class="progress-panel" aria-labelledby="progress-heading">
+        <h2 id="progress-heading">Прогресс</h2>
+        <div id="progress-meter" class="progress-meter" role="progressbar" aria-labelledby="progress-heading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Выполнено 0 из 0">
+          <span id="progress-percent" aria-hidden="true">0%</span>
+        </div>
+        <dl class="progress-stats">
+          <div><dt>В работе</dt><dd id="active-count">0</dd></div>
+          <div><dt>Выполнено</dt><dd id="done-count">0</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <p class="storage-note"><span class="device-icon" aria-hidden="true"></span>Задачи сохраняются в этом браузере</p>
+  </main>
+</body>
+</html>
